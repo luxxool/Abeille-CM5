@@ -1,0 +1,20 @@
+services:
+  dnsmasq:
+    image: dockurr/dnsmasq:latest
+    container_name: pxe-dhcp
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    restart: unless-stopped
+    volumes:
+      - ./dnsmasq.conf:/etc/dnsmasq.conf:ro
+      - ./tftp:/srv/tftp:ro
+
+  web:
+    image: php:8.3-apache
+    container_name: ipxe-web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./www:/var/www/html:ro

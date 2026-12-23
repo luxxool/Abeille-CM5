@@ -1,0 +1,8 @@
+#!/bin/bash
+
+echo Try ${1}
+#clear  bootfs directory
+#xy  -d ${1} 
+# mount -o loop fichier.img /mnt/myimage ⁠
+# cp in bootfs 
+#Démonter après usage : umount /mnt/myimage ⁠
